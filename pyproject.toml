@@ -2,6 +2,10 @@
 name = "stt-sizer"
 version = "0.1.0"
 description = "Hedged STT Sizer - SPX Options position sizing calculator"
+authors = [
+    { name = "Jason Olinger", email = "jasonolinger@fastmail.com" },
+]
+license = "GPL-3.0-or-later"
 requires-python = ">=3.11"
 dependencies = [
     "customtkinter>=5.2.0",
