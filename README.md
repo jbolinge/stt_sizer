@@ -1,6 +1,6 @@
 # Hedged STT Sizer
 
-A desktop application for calculating optimal position sizing for SPX Short Straddle (STT) options strategies.
+A desktop application for calculating position sizing for the STT trade.
 
 ## Features
 
@@ -37,4 +37,4 @@ This project is licensed under the GNU General Public License v3.0. See [LICENSE
 
 ## Author
 
-Jason Olinger — jasonolinger@fastmail.com
+Jason Olinger
