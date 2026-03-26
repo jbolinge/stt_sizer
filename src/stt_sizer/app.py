@@ -1,14 +1,12 @@
 import calendar as cal_mod
-import subprocess
-import shutil
 import tkinter as tk
-import tkinter.filedialog as filedialog
 from datetime import date, datetime
 from pathlib import Path
 
 import customtkinter as ctk
 
 from .calculator import SizerInputs, SizerOutputs, calculate, calculate_delta_ranges
+from .file_utils import ask_directory
 from .json_export import generate_json
 from .pdf_export import generate_pdf
 from .theme import (
@@ -372,27 +370,6 @@ class DatePicker(ctk.CTkFrame):
     def _on_date_selected(self, selected: date):
         self._var.set(selected.strftime("%Y-%m-%d"))
         self._popup = None
-
-
-# ── File dialog helper ───────────────────────────────────────────
-
-
-def _ask_directory(title: str = "Select Export Folder") -> str | None:
-    """Use zenity for a modern GTK dialog if available, else fall back to tkinter."""
-    if shutil.which("zenity"):
-        try:
-            result = subprocess.run(
-                ["zenity", "--file-selection", "--directory", f"--title={title}"],
-                capture_output=True,
-                text=True,
-                timeout=120,
-            )
-            if result.returncode == 0:
-                return result.stdout.strip()
-            return None  # user cancelled
-        except (subprocess.TimeoutExpired, OSError):
-            pass
-    return filedialog.askdirectory(title=title) or None
 
 
 # ── Main Application ─────────────────────────────────────────────
@@ -955,7 +932,7 @@ class SizerApp(ctk.CTk):
 
     def _browse_export_path(self):
         current = Path(self._export_path_var.get().strip())
-        chosen = _ask_directory("Select Export Folder")
+        chosen = ask_directory("Select Export Folder")
         if chosen:
             self._export_path_var.set(str(Path(chosen) / current.name))
 
