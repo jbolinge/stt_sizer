@@ -1,0 +1,16 @@
+[project]
+name = "stt-sizer"
+version = "0.1.0"
+description = "Hedged STT Sizer - SPX Options position sizing calculator"
+requires-python = ">=3.11"
+dependencies = [
+    "customtkinter>=5.2.0",
+    "fpdf2>=2.8.0",
+]
+
+[project.scripts]
+stt-sizer = "stt_sizer.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
