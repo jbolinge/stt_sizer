@@ -18,3 +18,12 @@ stt-sizer = "stt_sizer.main:main"
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "ruff>=0.15.7",
+]
+
+[tool.mypy]
+ignore_missing_imports = true

@@ -17,8 +17,15 @@ def generate_json(
     inputs_dict["trade_date"] = inputs.trade_date.isoformat()
 
     outputs_dict = asdict(outputs)
-    for key in ("gross_profit_target", "money_for_hedging", "lp_price_spx",
-                "lp_price_es", "net_profit_target", "max_loss", "planned_capital"):
+    for key in (
+        "gross_profit_target",
+        "money_for_hedging",
+        "lp_price_spx",
+        "lp_price_es",
+        "net_profit_target",
+        "max_loss",
+        "planned_capital",
+    ):
         outputs_dict[key] = round(outputs_dict[key], 2)
     for key in ("net_return_60_dit", "annualized_return"):
         outputs_dict[key] = round(outputs_dict[key], 6)

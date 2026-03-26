@@ -26,7 +26,12 @@ class SizerPDF(FPDF):
         self.cell(0, 10, "Hedged STT Sizer", ln=True)
         self.set_font("Helvetica", "", 10)
         self.set_text_color(*TEXT_LABEL)
-        self.cell(0, 6, f"SPX Options  |  Trade Date: {self.trade_date}  |  Always use a delta neutral STT", ln=True)
+        self.cell(
+            0,
+            6,
+            f"SPX Options  |  Trade Date: {self.trade_date}  |  Always use a delta neutral STT",
+            ln=True,
+        )
         # Rule line under header
         self.set_draw_color(*ACCENT_TEAL)
         self.set_line_width(0.5)
@@ -80,7 +85,7 @@ def _section_header(pdf: FPDF, text: str, width: float):
     pdf.set_font("Helvetica", "B", 12)
     pdf.set_text_color(*ACCENT_TEAL)
     x = pdf.get_x()
-    pdf.cell(width, 8, text, ln=True)
+    pdf.cell(width, 8, text, new_x="LMARGIN", new_y="NEXT")
     # Thin accent line
     pdf.set_draw_color(*ACCENT_TEAL)
     pdf.set_line_width(0.4)
@@ -120,26 +125,95 @@ def generate_pdf(
 
     rows = [
         ("Number of Lots", str(inputs.number_of_lots), TEXT_DARK, False, False),
-        ("P&L at T+60 (ATM)", _fmt_dollar(inputs.pnl_at_t60_atm), ACCENT_TEAL, True, True),
-        ("Target % of T+60 P&L", _fmt_pct(inputs.target_pct_of_t60), TEXT_DARK, False, False),
-        ("Gross Profit Target", _fmt_dollar(outputs.gross_profit_target), ACCENT_GREEN, True, True),
+        (
+            "P&L at T+60 (ATM)",
+            _fmt_dollar(inputs.pnl_at_t60_atm),
+            ACCENT_TEAL,
+            True,
+            True,
+        ),
+        (
+            "Target % of T+60 P&L",
+            _fmt_pct(inputs.target_pct_of_t60),
+            TEXT_DARK,
+            False,
+            False,
+        ),
+        (
+            "Gross Profit Target",
+            _fmt_dollar(outputs.gross_profit_target),
+            ACCENT_GREEN,
+            True,
+            True,
+        ),
         ("Hedging %", _fmt_pct(inputs.hedging_pct), TEXT_DARK, False, False),
-        ("Money for Hedging", _fmt_dollar(outputs.money_for_hedging), ACCENT_AMBER, True, True),
+        (
+            "Money for Hedging",
+            _fmt_dollar(outputs.money_for_hedging),
+            ACCENT_AMBER,
+            True,
+            True,
+        ),
         ("# Long Puts to Purchase", str(inputs.num_long_puts), TEXT_DARK, False, False),
         ("LP Price SPX", _fmt_dollar(outputs.lp_price_spx), ACCENT_AMBER, True, True),
         ("LP Price /ES", _fmt_dollar(outputs.lp_price_es), ACCENT_AMBER, True, False),
-        ("Net Profit Target", _fmt_dollar(outputs.net_profit_target), ACCENT_GREEN, True, True),
-        ("Max Loss Multiplier", f"{inputs.max_loss_multiplier:.1f}x", TEXT_DARK, False, False),
+        (
+            "Net Profit Target",
+            _fmt_dollar(outputs.net_profit_target),
+            ACCENT_GREEN,
+            True,
+            True,
+        ),
+        (
+            "Max Loss Multiplier",
+            f"{inputs.max_loss_multiplier:.1f}x",
+            TEXT_DARK,
+            False,
+            False,
+        ),
         ("Max Loss", _fmt_dollar(outputs.max_loss), ACCENT_RED, True, True),
-        ("Max Loss as % of Planned Capital", _fmt_pct(inputs.max_loss_pct_planned_capital), TEXT_DARK, False, False),
-        ("Planned Capital", _fmt_dollar(outputs.planned_capital), ACCENT_TEAL, True, True),
-        ("Net Return (60 DIT)", _fmt_pct(outputs.net_return_60_dit), ACCENT_GREEN, True, False),
-        ("Annualized Return", _fmt_pct(outputs.annualized_return), ACCENT_GREEN, True, True),
+        (
+            "Max Loss as % of Planned Capital",
+            _fmt_pct(inputs.max_loss_pct_planned_capital),
+            TEXT_DARK,
+            False,
+            False,
+        ),
+        (
+            "Planned Capital",
+            _fmt_dollar(outputs.planned_capital),
+            ACCENT_TEAL,
+            True,
+            True,
+        ),
+        (
+            "Net Return (60 DIT)",
+            _fmt_pct(outputs.net_return_60_dit),
+            ACCENT_GREEN,
+            True,
+            False,
+        ),
+        (
+            "Annualized Return",
+            _fmt_pct(outputs.annualized_return),
+            ACCENT_GREEN,
+            True,
+            True,
+        ),
     ]
 
     for label, value, color, bold, shade in rows:
         pdf.set_x(left_x)
-        _draw_row(pdf, label, value, label_w, value_w, value_color=color, bold_value=bold, shade=shade)
+        _draw_row(
+            pdf,
+            label,
+            value,
+            label_w,
+            value_w,
+            value_color=color,
+            bold_value=bold,
+            shade=shade,
+        )
 
     pdf.ln(8)
 
@@ -148,16 +222,39 @@ def generate_pdf(
     _section_header(pdf, "Delta Reference", total_w)
 
     ref_rows = [
-        ("Max Delta Lean / $50K LEL", f"{inputs.max_delta_lean_per_50k:.1f}", TEXT_DARK, False, False),
-        ("Lower Expiration Line", f"${inputs.lower_expiration_line:,.0f}", ACCENT_TEAL, True, True),
+        (
+            "Max Delta Lean / $50K LEL",
+            f"{inputs.max_delta_lean_per_50k:.1f}",
+            TEXT_DARK,
+            False,
+            False,
+        ),
+        (
+            "Lower Expiration Line",
+            f"${inputs.lower_expiration_line:,.0f}",
+            ACCENT_TEAL,
+            True,
+            True,
+        ),
     ]
 
     max_deltas = inputs.max_delta_lean_per_50k * (inputs.lower_expiration_line / 50_000)
-    ref_rows.append(("Computed Max Deltas", f"{max_deltas:.3f}", ACCENT_TEAL, True, False))
+    ref_rows.append(
+        ("Computed Max Deltas", f"{max_deltas:.3f}", ACCENT_TEAL, True, False)
+    )
 
     for label, value, color, bold, shade in ref_rows:
         pdf.set_x(left_x)
-        _draw_row(pdf, label, value, label_w, value_w, value_color=color, bold_value=bold, shade=shade)
+        _draw_row(
+            pdf,
+            label,
+            value,
+            label_w,
+            value_w,
+            value_color=color,
+            bold_value=bold,
+            shade=shade,
+        )
 
     pdf.ln(6)
 
@@ -205,7 +302,7 @@ def generate_pdf(
         "Ratio based on LEL defined above.",
     ]:
         pdf.set_x(left_x)
-        pdf.cell(total_w, 5, note, ln=True)
+        pdf.cell(total_w, 5, note, new_x="LMARGIN", new_y="NEXT")
 
     pdf.output(str(path))
     return str(path)

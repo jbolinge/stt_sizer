@@ -3,7 +3,7 @@ import subprocess
 import shutil
 import tkinter as tk
 import tkinter.filedialog as filedialog
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from pathlib import Path
 
 import customtkinter as ctk
@@ -31,6 +31,7 @@ BORDER_DEFAULT = "#3c3c5a"
 
 # ── Custom Message Dialog ────────────────────────────────────────
 
+
 class MessageDialog(ctk.CTkToplevel):
     """Dark-themed message dialog replacing tkinter messagebox."""
 
@@ -48,21 +49,28 @@ class MessageDialog(ctk.CTkToplevel):
 
         accent = RED if is_error else TEAL
         ctk.CTkLabel(
-            pad, text=title,
+            pad,
+            text=title,
             font=ctk.CTkFont(size=20, weight="bold"),
             text_color=accent,
         ).pack(anchor="w")
 
         ctk.CTkLabel(
-            pad, text=message,
+            pad,
+            text=message,
             font=ctk.CTkFont(size=15),
             text_color=TEXT_PRIMARY,
-            wraplength=380, justify="left", anchor="w",
+            wraplength=380,
+            justify="left",
+            anchor="w",
         ).pack(anchor="w", pady=(10, 0))
 
         # OK button
         ctk.CTkButton(
-            self, text="OK", width=100, height=38,
+            self,
+            text="OK",
+            width=100,
+            height=38,
             fg_color=accent,
             hover_color=TEAL_DIM if not is_error else "#a03030",
             font=ctk.CTkFont(size=16, weight="bold"),
@@ -92,6 +100,7 @@ def _show_error(parent, title: str, message: str):
 
 
 # ── Custom Calendar Popup ────────────────────────────────────────
+
 
 class CalendarPopup(ctk.CTkToplevel):
     """Modern dark-themed calendar popup built with customtkinter."""
@@ -159,22 +168,34 @@ class CalendarPopup(ctk.CTkToplevel):
         nav.pack(fill="x", padx=8, pady=(8, 4))
 
         ctk.CTkButton(
-            nav, text="\u25c0", width=36, height=32,
-            fg_color=BG_INPUT, hover_color=BG_REQUIRED,
-            font=ctk.CTkFont(size=16), corner_radius=6,
+            nav,
+            text="\u25c0",
+            width=36,
+            height=32,
+            fg_color=BG_INPUT,
+            hover_color=BG_REQUIRED,
+            font=ctk.CTkFont(size=16),
+            corner_radius=6,
             command=self._prev_month,
         ).pack(side="left")
 
         self._month_label = ctk.CTkLabel(
-            nav, text="", font=ctk.CTkFont(size=17, weight="bold"),
+            nav,
+            text="",
+            font=ctk.CTkFont(size=17, weight="bold"),
             text_color=TEXT_PRIMARY,
         )
         self._month_label.pack(side="left", expand=True)
 
         ctk.CTkButton(
-            nav, text="\u25b6", width=36, height=32,
-            fg_color=BG_INPUT, hover_color=BG_REQUIRED,
-            font=ctk.CTkFont(size=16), corner_radius=6,
+            nav,
+            text="\u25b6",
+            width=36,
+            height=32,
+            fg_color=BG_INPUT,
+            hover_color=BG_REQUIRED,
+            font=ctk.CTkFont(size=16),
+            corner_radius=6,
             command=self._next_month,
         ).pack(side="right")
 
@@ -183,7 +204,9 @@ class CalendarPopup(ctk.CTkToplevel):
         header.pack(fill="x", padx=8)
         for i, name in enumerate(self.DAY_NAMES):
             ctk.CTkLabel(
-                header, text=name, width=40,
+                header,
+                text=name,
+                width=40,
                 font=ctk.CTkFont(size=14, weight="bold"),
                 text_color=TEAL,
             ).grid(row=0, column=i, padx=1, pady=(2, 4))
@@ -244,8 +267,12 @@ class CalendarPopup(ctk.CTkToplevel):
                     hover = BG_INPUT
 
                 btn = ctk.CTkButton(
-                    self._day_frame, text=str(d), width=40, height=34,
-                    fg_color=fg, hover_color=hover,
+                    self._day_frame,
+                    text=str(d),
+                    width=40,
+                    height=34,
+                    fg_color=fg,
+                    hover_color=hover,
                     text_color=text_c,
                     font=ctk.CTkFont(size=15),
                     corner_radius=6,
@@ -288,18 +315,29 @@ class DatePicker(ctk.CTkFrame):
         self._var.trace_add("write", self._notify_change)
 
         self._entry = ctk.CTkEntry(
-            self, width=160, height=38,
-            fg_color=BG_INPUT, border_color=BORDER_DEFAULT,
-            text_color=TEXT_PRIMARY, font=ctk.CTkFont(size=18),
-            corner_radius=6, textvariable=self._var,
+            self,
+            width=160,
+            height=38,
+            fg_color=BG_INPUT,
+            border_color=BORDER_DEFAULT,
+            text_color=TEXT_PRIMARY,
+            font=ctk.CTkFont(size=18),
+            corner_radius=6,
+            textvariable=self._var,
         )
         self._entry.pack(side="left")
 
         self._btn = ctk.CTkButton(
-            self, text="\u25bc", width=38, height=38,
-            fg_color=BG_INPUT, hover_color=BG_REQUIRED,
-            border_color=BORDER_DEFAULT, border_width=1,
-            font=ctk.CTkFont(size=14), corner_radius=6,
+            self,
+            text="\u25bc",
+            width=38,
+            height=38,
+            fg_color=BG_INPUT,
+            hover_color=BG_REQUIRED,
+            border_color=BORDER_DEFAULT,
+            border_width=1,
+            font=ctk.CTkFont(size=14),
+            corner_radius=6,
             command=self._open_calendar,
         )
         self._btn.pack(side="left", padx=(4, 0))
@@ -338,13 +376,16 @@ class DatePicker(ctk.CTkFrame):
 
 # ── File dialog helper ───────────────────────────────────────────
 
+
 def _ask_directory(title: str = "Select Export Folder") -> str | None:
     """Use zenity for a modern GTK dialog if available, else fall back to tkinter."""
     if shutil.which("zenity"):
         try:
             result = subprocess.run(
                 ["zenity", "--file-selection", "--directory", f"--title={title}"],
-                capture_output=True, text=True, timeout=120,
+                capture_output=True,
+                text=True,
+                timeout=120,
             )
             if result.returncode == 0:
                 return result.stdout.strip()
@@ -355,6 +396,7 @@ def _ask_directory(title: str = "Select Export Folder") -> str | None:
 
 
 # ── Main Application ─────────────────────────────────────────────
+
 
 class SizerApp(ctk.CTk):
     def __init__(self):
@@ -419,7 +461,9 @@ class SizerApp(ctk.CTk):
         date_frame = ctk.CTkFrame(self, fg_color="transparent")
         date_frame.pack(fill="x", padx=20, pady=(10, 4))
         ctk.CTkLabel(
-            date_frame, text="Trade Date", font=ctk.CTkFont(size=18),
+            date_frame,
+            text="Trade Date",
+            font=ctk.CTkFont(size=18),
             text_color=TEXT_SECONDARY,
         ).pack(side="left")
         self._date_picker = DatePicker(date_frame, on_change=self._auto_recalculate)
@@ -450,8 +494,10 @@ class SizerApp(ctk.CTk):
         inner_export.pack(fill="x", padx=12, pady=10)
 
         ctk.CTkLabel(
-            inner_export, text="Export File",
-            font=ctk.CTkFont(size=18), text_color=TEXT_SECONDARY,
+            inner_export,
+            text="Export File",
+            font=ctk.CTkFont(size=18),
+            text_color=TEXT_SECONDARY,
         ).pack(side="left")
 
         default_base = str(
@@ -460,30 +506,50 @@ class SizerApp(ctk.CTk):
         self._export_path_var = tk.StringVar(value=default_base)
 
         path_entry = ctk.CTkEntry(
-            inner_export, height=38,
-            fg_color=BG_INPUT, border_color=BORDER_DEFAULT,
-            text_color=TEXT_PRIMARY, font=ctk.CTkFont(size=16),
-            corner_radius=6, textvariable=self._export_path_var,
+            inner_export,
+            height=38,
+            fg_color=BG_INPUT,
+            border_color=BORDER_DEFAULT,
+            text_color=TEXT_PRIMARY,
+            font=ctk.CTkFont(size=16),
+            corner_radius=6,
+            textvariable=self._export_path_var,
         )
         path_entry.pack(side="left", fill="x", expand=True, padx=(8, 0))
 
         ctk.CTkButton(
-            inner_export, text="\u25bc", width=38, height=38,
-            fg_color=BG_INPUT, hover_color=BG_REQUIRED,
-            border_color=BORDER_DEFAULT, border_width=1,
-            font=ctk.CTkFont(size=14), corner_radius=6,
+            inner_export,
+            text="\u25bc",
+            width=38,
+            height=38,
+            fg_color=BG_INPUT,
+            hover_color=BG_REQUIRED,
+            border_color=BORDER_DEFAULT,
+            border_width=1,
+            font=ctk.CTkFont(size=14),
+            corner_radius=6,
             command=self._browse_export_path,
         ).pack(side="left", padx=(4, 12))
 
         ctk.CTkButton(
-            inner_export, text="Export PDF", command=self._export_pdf,
-            fg_color=TEAL, hover_color=TEAL_DIM, width=150, height=40,
+            inner_export,
+            text="Export PDF",
+            command=self._export_pdf,
+            fg_color=TEAL,
+            hover_color=TEAL_DIM,
+            width=150,
+            height=40,
             font=ctk.CTkFont(size=16, weight="bold"),
         ).pack(side="left", padx=(0, 8))
 
         ctk.CTkButton(
-            inner_export, text="Export JSON", command=self._export_json,
-            fg_color=TEAL, hover_color=TEAL_DIM, width=150, height=40,
+            inner_export,
+            text="Export JSON",
+            command=self._export_json,
+            fg_color=TEAL,
+            hover_color=TEAL_DIM,
+            width=150,
+            height=40,
             font=ctk.CTkFont(size=16, weight="bold"),
         ).pack(side="left")
 
@@ -498,27 +564,43 @@ class SizerApp(ctk.CTk):
 
         r = 0
         r = self._input_row(inner, r, "Number of Lots", "number_of_lots", "1")
-        r = self._input_row(inner, r, "P&L at T+60 (ATM)", "pnl_at_t60_atm", "", required=True)
+        r = self._input_row(
+            inner, r, "P&L at T+60 (ATM)", "pnl_at_t60_atm", "", required=True
+        )
         r = self._input_row(inner, r, "Target % of T+60 P&L", "target_pct", "70")
-        r = self._output_row(inner, r, "Gross Profit Target", "gross_profit_target", color=GREEN)
+        r = self._output_row(
+            inner, r, "Gross Profit Target", "gross_profit_target", color=GREEN
+        )
 
         r = self._separator_row(inner, r)
 
         r = self._input_row(inner, r, "Hedging %", "hedging_pct", "30")
-        r = self._output_row(inner, r, "Money for Hedging", "money_for_hedging", color=AMBER)
+        r = self._output_row(
+            inner, r, "Money for Hedging", "money_for_hedging", color=AMBER
+        )
         r = self._input_row(inner, r, "# Long Puts to Purchase", "num_long_puts", "2")
         r = self._output_row(inner, r, "LP Price SPX", "lp_price_spx", color=AMBER)
         r = self._output_row(inner, r, "LP Price /ES", "lp_price_es", color=AMBER)
-        r = self._output_row(inner, r, "Net Profit Target", "net_profit_target", color=GREEN)
+        r = self._output_row(
+            inner, r, "Net Profit Target", "net_profit_target", color=GREEN
+        )
 
         r = self._separator_row(inner, r)
 
         r = self._input_row(inner, r, "Max Loss Multiplier", "max_loss_multiplier", "2")
         r = self._output_row(inner, r, "Max Loss", "max_loss", color=RED)
-        r = self._input_row(inner, r, "Max Loss as % of Planned Capital", "max_loss_pct", "10")
-        r = self._output_row(inner, r, "Planned Capital", "planned_capital", color=TEAL, large=True)
-        r = self._output_row(inner, r, "Net Return (60 DIT)", "net_return_60_dit", color=GREEN)
-        r = self._output_row(inner, r, "Annualized Return", "annualized_return", color=GREEN)
+        r = self._input_row(
+            inner, r, "Max Loss as % of Planned Capital", "max_loss_pct", "10"
+        )
+        r = self._output_row(
+            inner, r, "Planned Capital", "planned_capital", color=TEAL, large=True
+        )
+        r = self._output_row(
+            inner, r, "Net Return (60 DIT)", "net_return_60_dit", color=GREEN
+        )
+        r = self._output_row(
+            inner, r, "Annualized Return", "annualized_return", color=GREEN
+        )
 
         return frame
 
@@ -532,19 +614,36 @@ class SizerApp(ctk.CTk):
         inner.grid_columnconfigure(1, weight=0)
 
         r = 0
-        r = self._input_row(inner, r, "Max Delta Lean / $50K LEL", "max_delta_lean", "3")
-        r = self._input_row(inner, r, "Lower Expiration Line", "lower_expiration_line", "", required=True)
+        r = self._input_row(
+            inner, r, "Max Delta Lean / $50K LEL", "max_delta_lean", "3"
+        )
+        r = self._input_row(
+            inner,
+            r,
+            "Lower Expiration Line",
+            "lower_expiration_line",
+            "",
+            required=True,
+        )
 
         # Computed max deltas
         ctk.CTkLabel(
-            inner, text="Computed Max Deltas", font=ctk.CTkFont(size=18),
-            text_color=TEXT_SECONDARY, anchor="w",
+            inner,
+            text="Computed Max Deltas",
+            font=ctk.CTkFont(size=18),
+            text_color=TEXT_SECONDARY,
+            anchor="w",
         ).grid(row=r, column=0, sticky="w", pady=(6, 2))
         self._max_deltas_label = ctk.CTkLabel(
-            inner, text="—", font=ctk.CTkFont(size=19, weight="bold"),
-            text_color=TEAL, anchor="e",
+            inner,
+            text="—",
+            font=ctk.CTkFont(size=19, weight="bold"),
+            text_color=TEAL,
+            anchor="e",
         )
-        self._max_deltas_label.grid(row=r, column=1, sticky="e", pady=(6, 2), padx=(0, 4))
+        self._max_deltas_label.grid(
+            row=r, column=1, sticky="e", pady=(6, 2), padx=(0, 4)
+        )
         r += 1
 
         r = self._separator_row(inner, r)
@@ -558,25 +657,37 @@ class SizerApp(ctk.CTk):
 
         for col, text in enumerate(["Classification", "Lower", "Upper"]):
             ctk.CTkLabel(
-                tbl_frame, text=text, font=ctk.CTkFont(size=16, weight="bold"),
-                text_color=TEAL, anchor="w" if col == 0 else "e",
+                tbl_frame,
+                text=text,
+                font=ctk.CTkFont(size=16, weight="bold"),
+                text_color=TEAL,
+                anchor="w" if col == 0 else "e",
             ).grid(row=0, column=col, sticky="ew", padx=4, pady=(0, 4))
 
         self._delta_labels = []
         classifications = [
-            "Very bearish", "Mildly bearish", "Neutral",
-            "Mildly bullish", "Very bullish",
+            "Very bearish",
+            "Mildly bearish",
+            "Neutral",
+            "Mildly bullish",
+            "Very bullish",
         ]
         for i, cls_name in enumerate(classifications):
             row_labels = []
             ctk.CTkLabel(
-                tbl_frame, text=cls_name, font=ctk.CTkFont(size=16),
-                text_color=TEXT_PRIMARY, anchor="w",
+                tbl_frame,
+                text=cls_name,
+                font=ctk.CTkFont(size=16),
+                text_color=TEXT_PRIMARY,
+                anchor="w",
             ).grid(row=i + 1, column=0, sticky="w", padx=4, pady=2)
             for col in range(1, 3):
                 lbl = ctk.CTkLabel(
-                    tbl_frame, text="—", font=ctk.CTkFont(size=16),
-                    text_color=TEXT_SECONDARY, anchor="e",
+                    tbl_frame,
+                    text="—",
+                    font=ctk.CTkFont(size=16),
+                    text_color=TEXT_SECONDARY,
+                    anchor="e",
                 )
                 lbl.grid(row=i + 1, column=col, sticky="e", padx=4, pady=2)
                 row_labels.append(lbl)
@@ -592,8 +703,12 @@ class SizerApp(ctk.CTk):
             "Ratio based on LEL defined above."
         )
         ctk.CTkLabel(
-            inner, text=notes_text, font=ctk.CTkFont(size=14, slant="italic"),
-            text_color=TEXT_SECONDARY, anchor="w", justify="left",
+            inner,
+            text=notes_text,
+            font=ctk.CTkFont(size=14, slant="italic"),
+            text_color=TEXT_SECONDARY,
+            anchor="w",
+            justify="left",
         ).grid(row=r, column=0, columnspan=2, sticky="w", pady=(4, 0))
         r += 1
 
@@ -607,13 +722,18 @@ class SizerApp(ctk.CTk):
             ("summary_max_loss", "Max Loss", RED),
         ]:
             ctk.CTkLabel(
-                inner, text=label, font=ctk.CTkFont(size=16),
-                text_color=TEXT_SECONDARY, anchor="w",
+                inner,
+                text=label,
+                font=ctk.CTkFont(size=16),
+                text_color=TEXT_SECONDARY,
+                anchor="w",
             ).grid(row=r, column=0, sticky="w", pady=(4, 2))
             lbl = ctk.CTkLabel(
-                inner, text="—",
+                inner,
+                text="—",
                 font=ctk.CTkFont(size=24, weight="bold"),
-                text_color=color, anchor="e",
+                text_color=color,
+                anchor="e",
             )
             lbl.grid(row=r, column=1, sticky="e", pady=(4, 2), padx=(8, 4))
             self._summary_labels[key] = lbl
@@ -625,21 +745,29 @@ class SizerApp(ctk.CTk):
 
     def _section_label(self, parent, text: str):
         ctk.CTkLabel(
-            parent, text=text, font=ctk.CTkFont(size=22, weight="bold"),
-            text_color=TEAL, anchor="w",
+            parent,
+            text=text,
+            font=ctk.CTkFont(size=22, weight="bold"),
+            text_color=TEAL,
+            anchor="w",
         ).pack(fill="x", padx=12, pady=(10, 6))
 
     def _section_label_grid(self, parent, row: int, text: str):
         ctk.CTkLabel(
-            parent, text=text, font=ctk.CTkFont(size=20, weight="bold"),
-            text_color=TEAL, anchor="w",
+            parent,
+            text=text,
+            font=ctk.CTkFont(size=20, weight="bold"),
+            text_color=TEAL,
+            anchor="w",
         ).grid(row=row, column=0, columnspan=2, sticky="w", pady=(4, 2))
 
     def _make_entry(
         self, parent, width: int = 150, default: str = "", required: bool = False
     ) -> ctk.CTkEntry:
         entry = ctk.CTkEntry(
-            parent, width=width, height=38,
+            parent,
+            width=width,
+            height=38,
             fg_color=BG_REQUIRED if required else BG_INPUT,
             border_color=BORDER_ACCENT if required else BORDER_DEFAULT,
             text_color=TEXT_PRIMARY,
@@ -651,12 +779,20 @@ class SizerApp(ctk.CTk):
         return entry
 
     def _input_row(
-        self, parent, row: int, label: str, key: str,
-        default: str, required: bool = False,
+        self,
+        parent,
+        row: int,
+        label: str,
+        key: str,
+        default: str,
+        required: bool = False,
     ) -> int:
         ctk.CTkLabel(
-            parent, text=label, font=ctk.CTkFont(size=18),
-            text_color=TEXT_PRIMARY if required else TEXT_SECONDARY, anchor="w",
+            parent,
+            text=label,
+            font=ctk.CTkFont(size=18),
+            text_color=TEXT_PRIMARY if required else TEXT_SECONDARY,
+            anchor="w",
         ).grid(row=row, column=0, sticky="w", pady=(3, 1))
 
         entry = self._make_entry(parent, default=default, required=required)
@@ -665,18 +801,28 @@ class SizerApp(ctk.CTk):
         return row + 1
 
     def _output_row(
-        self, parent, row: int, label: str, key: str,
-        color: str = TEXT_PRIMARY, large: bool = False,
+        self,
+        parent,
+        row: int,
+        label: str,
+        key: str,
+        color: str = TEXT_PRIMARY,
+        large: bool = False,
     ) -> int:
         ctk.CTkLabel(
-            parent, text=label, font=ctk.CTkFont(size=18),
-            text_color=TEXT_SECONDARY, anchor="w",
+            parent,
+            text=label,
+            font=ctk.CTkFont(size=18),
+            text_color=TEXT_SECONDARY,
+            anchor="w",
         ).grid(row=row, column=0, sticky="w", pady=(3, 1))
 
         lbl = ctk.CTkLabel(
-            parent, text="—",
+            parent,
+            text="—",
             font=ctk.CTkFont(size=22 if large else 19, weight="bold"),
-            text_color=color, anchor="e",
+            text_color=color,
+            anchor="e",
         )
         lbl.grid(row=row, column=1, sticky="e", pady=(3, 1), padx=(8, 4))
         self._output_labels[key] = lbl
@@ -705,6 +851,7 @@ class SizerApp(ctk.CTk):
 
     def _sync_export_filename(self):
         """Keep the export filename in sync with the trade date."""
+        assert self._date_picker is not None
         date_str = self._date_picker.get().strip()
         try:
             datetime.strptime(date_str, "%Y-%m-%d")
@@ -730,6 +877,7 @@ class SizerApp(ctk.CTk):
         return int(self._read_float(key, label))
 
     def _build_inputs(self) -> SizerInputs:
+        assert self._date_picker is not None
         date_str = self._date_picker.get().strip()
         try:
             trade_date = datetime.strptime(date_str, "%Y-%m-%d").date()
@@ -738,14 +886,24 @@ class SizerApp(ctk.CTk):
 
         return SizerInputs(
             pnl_at_t60_atm=self._read_float("pnl_at_t60_atm", "P&L at T+60 (ATM)"),
-            lower_expiration_line=self._read_float("lower_expiration_line", "Lower Expiration Line"),
+            lower_expiration_line=self._read_float(
+                "lower_expiration_line", "Lower Expiration Line"
+            ),
             number_of_lots=self._read_int("number_of_lots", "Number of Lots"),
-            target_pct_of_t60=self._read_float("target_pct", "Target % of T+60 P&L") / 100,
+            target_pct_of_t60=self._read_float("target_pct", "Target % of T+60 P&L")
+            / 100,
             hedging_pct=self._read_float("hedging_pct", "Hedging %") / 100,
             num_long_puts=self._read_int("num_long_puts", "# Long Puts"),
-            max_loss_multiplier=self._read_float("max_loss_multiplier", "Max Loss Multiplier"),
-            max_loss_pct_planned_capital=self._read_float("max_loss_pct", "Max Loss % of Capital") / 100,
-            max_delta_lean_per_50k=self._read_float("max_delta_lean", "Max Delta Lean / $50K LEL"),
+            max_loss_multiplier=self._read_float(
+                "max_loss_multiplier", "Max Loss Multiplier"
+            ),
+            max_loss_pct_planned_capital=self._read_float(
+                "max_loss_pct", "Max Loss % of Capital"
+            )
+            / 100,
+            max_delta_lean_per_50k=self._read_float(
+                "max_delta_lean", "Max Delta Lean / $50K LEL"
+            ),
             trade_date=trade_date,
         )
 
@@ -776,8 +934,11 @@ class SizerApp(ctk.CTk):
         for key, text in fmt.items():
             self._output_labels[key].configure(text=text)
 
-        max_deltas = inputs.max_delta_lean_per_50k * (inputs.lower_expiration_line / 50_000)
-        self._max_deltas_label.configure(text=f"{max_deltas:.3f}")
+        max_deltas = inputs.max_delta_lean_per_50k * (
+            inputs.lower_expiration_line / 50_000
+        )
+        if self._max_deltas_label is not None:
+            self._max_deltas_label.configure(text=f"{max_deltas:.3f}")
 
         for i, dr in enumerate(delta_ranges):
             self._delta_labels[i][0].configure(text=f"{dr.lower:.3f}")
@@ -794,7 +955,6 @@ class SizerApp(ctk.CTk):
 
     def _browse_export_path(self):
         current = Path(self._export_path_var.get().strip())
-        start_dir = str(current.parent) if current.parent.is_dir() else str(Path.home())
         chosen = _ask_directory("Select Export Folder")
         if chosen:
             self._export_path_var.set(str(Path(chosen) / current.name))
