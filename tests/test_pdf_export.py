@@ -1,8 +1,5 @@
 from pathlib import Path
 
-import pytest
-
-from stt_sizer.calculator import SizerInputs, SizerOutputs
 from stt_sizer.pdf_export import _fmt_dollar, _fmt_pct, generate_pdf
 
 

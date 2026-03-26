@@ -3,16 +3,16 @@ from pathlib import Path
 from fpdf import FPDF
 
 from .calculator import DeltaRange, SizerInputs, SizerOutputs
-
-# Print-friendly colors (RGB) — no background fills
-TEXT_DARK = (30, 30, 30)
-TEXT_LABEL = (100, 100, 110)
-ACCENT_TEAL = (10, 120, 110)
-ACCENT_RED = (190, 50, 50)
-ACCENT_GREEN = (30, 140, 90)
-ACCENT_AMBER = (180, 120, 20)
-BORDER_LIGHT = (180, 180, 190)
-ROW_SHADE = (245, 245, 248)
+from .theme import (
+    PDF_ACCENT_AMBER as ACCENT_AMBER,
+    PDF_ACCENT_GREEN as ACCENT_GREEN,
+    PDF_ACCENT_RED as ACCENT_RED,
+    PDF_ACCENT_TEAL as ACCENT_TEAL,
+    PDF_BORDER_LIGHT as BORDER_LIGHT,
+    PDF_ROW_SHADE as ROW_SHADE,
+    PDF_TEXT_DARK as TEXT_DARK,
+    PDF_TEXT_LABEL as TEXT_LABEL,
+)
 
 
 class SizerPDF(FPDF):

@@ -11,22 +11,22 @@ import customtkinter as ctk
 from .calculator import SizerInputs, SizerOutputs, calculate, calculate_delta_ranges
 from .json_export import generate_json
 from .pdf_export import generate_pdf
-
-# Color palette
-TEAL = "#0f9b8e"
-TEAL_DIM = "#0a7068"
-GREEN = "#50c8a0"
-RED = "#dc5050"
-AMBER = "#e8a838"
-TEXT_PRIMARY = "#dcdce6"
-TEXT_SECONDARY = "#a0a0af"
-BG_DARK = "#14142a"
-BG_FRAME = "#1e1e36"
-BG_INPUT = "#2a2a46"
-BG_REQUIRED = "#32325a"
-BG_POPUP = "#1a1a34"
-BORDER_ACCENT = "#0f9b8e"
-BORDER_DEFAULT = "#3c3c5a"
+from .theme import (
+    AMBER,
+    BG_DARK,
+    BG_FRAME,
+    BG_INPUT,
+    BG_POPUP,
+    BG_REQUIRED,
+    BORDER_ACCENT,
+    BORDER_DEFAULT,
+    GREEN,
+    RED,
+    TEAL,
+    TEAL_DIM,
+    TEXT_PRIMARY,
+    TEXT_SECONDARY,
+)
 
 
 # ── Custom Message Dialog ────────────────────────────────────────

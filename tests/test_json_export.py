@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from stt_sizer.calculator import SizerInputs, SizerOutputs, calculate, calculate_delta_ranges
+from stt_sizer.calculator import SizerInputs, SizerOutputs
 from stt_sizer.json_export import generate_json
 
 
