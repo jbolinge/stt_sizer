@@ -14,6 +14,11 @@ BG_POPUP = "#1a1a34"
 BORDER_ACCENT = "#0f9b8e"
 BORDER_DEFAULT = "#3c3c5a"
 
+# Text selection inside entries — Tk's X11 defaults are light grey on black,
+# which reads as an opaque block against the dark palette.
+SELECT_BG = "#0a7068"
+SELECT_FG = "#ffffff"
+
 # Print-friendly colors (RGB) — light background for PDF output
 PDF_TEXT_DARK = (30, 30, 30)
 PDF_TEXT_LABEL = (100, 100, 110)

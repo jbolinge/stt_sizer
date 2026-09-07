@@ -19,10 +19,17 @@ mypy src/                  # Type check
 
 Use `uv` exclusively for package management — never pip.
 
+`[tool.uv] python-preference = "system"` in `pyproject.toml` is deliberate: uv's own
+standalone CPython builds ship a Tk without Xft/fontconfig, so every named font family
+falls back to the blocky bitmap font `fixed`. Keep the venv on the distro interpreter.
+
 ## Architecture
 
 - **`calculator.py`** — Pure computation layer. `SizerInputs`/`SizerOutputs` dataclasses and `calculate()` function. Also `DeltaRange` and `calculate_delta_ranges()` for delta classification. No UI dependencies.
 - **`app.py`** — CustomTkinter GUI (`SizerApp` class). Handles inputs, real-time auto-recalculation, and export orchestration. Delegates to extracted widget modules.
+- **`fonts.py`** — Resolves a UI font family Tk can actually render and installs it as the
+  CustomTkinter default. Guards against Tk builds without Xft, which silently degrade the
+  whole UI to the blocky X11 bitmap font `fixed`.
 - **`theme.py`** — Centralized color palette: hex constants for UI, RGB tuples (prefixed `PDF_`) for print-friendly PDF output.
 - **`dialogs.py`** — `MessageDialog`, `show_info()`, `show_error()` — dark-themed message dialogs.
 - **`date_picker.py`** — `CalendarPopup` and `DatePicker` widgets.

@@ -8,6 +8,7 @@ from .calculator import SizerInputs, SizerOutputs, calculate, calculate_delta_ra
 from .date_picker import DatePicker
 from .dialogs import show_error, show_info
 from .file_utils import ask_directory
+from .fonts import configure_fonts
 from .json_export import generate_json
 from .pdf_export import generate_pdf
 from .theme import (
@@ -20,6 +21,8 @@ from .theme import (
     BORDER_DEFAULT,
     GREEN,
     RED,
+    SELECT_BG,
+    SELECT_FG,
     TEAL,
     TEAL_DIM,
     TEXT_PRIMARY,
@@ -37,6 +40,8 @@ class SizerApp(ctk.CTk):
         self.geometry("1140x920")
         self.minsize(1040, 860)
         self.configure(fg_color=BG_DARK)
+        configure_fonts(self)
+        self._configure_entry_selection()
 
         self._input_entries: dict[str, ctk.CTkEntry] = {}
         self._output_labels: dict[str, ctk.CTkLabel] = {}
@@ -392,6 +397,21 @@ class SizerApp(ctk.CTk):
             text_color=TEAL,
             anchor="w",
         ).grid(row=row, column=0, columnspan=2, sticky="w", pady=(4, 2))
+
+    def _configure_entry_selection(self):
+        """Restyle Tk's stock entry selection and caret for the dark palette.
+
+        CTkEntry wraps a plain tkinter.Entry and leaves these at their X11
+        defaults — a #c3c3c3 block behind black text, and a hairline caret.
+        The option database reaches every Entry built after this point,
+        including the ones inside the date picker and dialogs.
+        """
+        self.option_add("*Entry.selectBackground", SELECT_BG)
+        self.option_add("*Entry.selectForeground", SELECT_FG)
+        self.option_add("*Entry.selectBorderWidth", 0)
+        self.option_add("*Entry.insertWidth", 2)
+        self.option_add("*Entry.insertOffTime", 400)
+        self.option_add("*Entry.insertOnTime", 700)
 
     def _make_entry(
         self, parent, width: int = 150, default: str = "", required: bool = False

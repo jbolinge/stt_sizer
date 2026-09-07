@@ -15,6 +15,13 @@ dependencies = [
 [project.scripts]
 stt-sizer = "stt_sizer.main:main"
 
+[tool.uv]
+# Tkinter needs a Tk built against Xft/fontconfig to render named font
+# families. uv's own standalone CPython builds are not, so they fall back to
+# the blocky X11 bitmap font "fixed" for the whole UI. Prefer the distro
+# interpreter, whose Tk is linked properly.
+python-preference = "system"
+
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
